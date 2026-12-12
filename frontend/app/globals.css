@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-present: var(--present);
+  --color-absent: var(--absent);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
+  --color-tint-4: var(--tint-4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Theme A — Lavender Elegance (default) */
+:root,
+:root[data-theme='lavender'] {
+  color-scheme: light;
+  --radius: 1rem;
+  --background: #f7f2fa;
+  --foreground: #2e1a38;
+  --card: #ffffff;
+  --card-foreground: #2e1a38;
+  --popover: #ffffff;
+  --popover-foreground: #2e1a38;
+  --primary: #5b2d6e;
+  --primary-foreground: #ffffff;
+  --secondary: #c9709a;
+  --secondary-foreground: #ffffff;
+  --muted: #f1e8f5;
+  --muted-foreground: #6f5a7a;
+  --accent: #e6d5ec;
+  --accent-foreground: #4a2159;
+  --destructive: #d9546f;
+  --border: #e8dcee;
+  --input: #e3d6ea;
+  --ring: #a06bb5;
+  --sidebar: #5b2d6e;
+  --sidebar-foreground: #f3e8f7;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #5b2d6e;
+  --sidebar-accent: rgba(255, 255, 255, 0.16);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+  --sidebar-from: #6d3a82;
+  --sidebar-to: #4a2159;
+  --present: #3fa77a;
+  --absent: #e26d8f;
+  --tint-1: #efe2f5;
+  --tint-2: #f8dfe9;
+  --tint-3: #dff2e8;
+  --tint-4: #f6dde7;
+  --shadow-color: 91 45 110;
+}
+
+/* Theme B — Eucalyptus Breeze */
+:root[data-theme='eucalyptus'] {
+  --background: #eef5f6;
+  --foreground: #16302d;
+  --card: #ffffff;
+  --card-foreground: #16302d;
+  --popover: #ffffff;
+  --popover-foreground: #16302d;
+  --primary: #3d7468;
+  --primary-foreground: #ffffff;
+  --secondary: #6f9fc8;
+  --secondary-foreground: #ffffff;
+  --muted: #e6f0f1;
+  --muted-foreground: #587370;
+  --accent: #cfe6df;
+  --accent-foreground: #24544a;
+  --destructive: #d9546f;
+  --border: #d9e8ea;
+  --input: #d3e3e6;
+  --ring: #6aa596;
+  --sidebar: #3d7468;
+  --sidebar-foreground: #e8f4f0;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #3d7468;
+  --sidebar-accent: rgba(255, 255, 255, 0.18);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.16);
+  --sidebar-from: #478276;
+  --sidebar-to: #2f5f55;
+  --present: #3fa77a;
+  --absent: #e26d8f;
+  --tint-1: #dcebf6;
+  --tint-2: #d4eadf;
+  --tint-3: #d9f0e4;
+  --tint-4: #dbe9f6;
+  --shadow-color: 47 95 85;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 6px 24px -8px rgb(var(--shadow-color) / 0.18);
+  }
+  .bg-sidebar-gradient {
+    background-image: linear-gradient(160deg, var(--sidebar-from), var(--sidebar-to));
+  }
+  .bg-login-wash {
+    background-image:
+      radial-gradient(60% 50% at 15% 10%, var(--accent), transparent 70%),
+      radial-gradient(50% 50% at 90% 90%, var(--tint-2), transparent 70%);
+  }
+}
+
+.only-lavender {
+  display: none;
+}
+.only-eucalyptus {
+  display: none;
+}
+:root:not([data-theme='eucalyptus']) .only-lavender {
+  display: block;
+}
+:root[data-theme='eucalyptus'] .only-eucalyptus {
+  display: block;
+}

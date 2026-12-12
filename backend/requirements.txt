@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+python-multipart
+pillow
+pwdlib[argon2]
+PyJWT
+python-dotenv
+
+opencv-python
+numpy
+mediapipe==0.10.21
+
+openpyxl
+reportlab
+qrcode[pil]
